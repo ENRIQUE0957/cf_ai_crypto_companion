@@ -1,0 +1,196 @@
+/* ===== Blueberry Trader – styles.css ===== */
+body { background: #0b1020 !important; }
+
+/* ---------- Theme Tokens ---------- */
+/* ===== Blueberry Trader — v2 polish ===== */
+
+:root{
+  --bg: #0b1020;
+  --bg-2: #0e1530;
+  --card: rgba(22, 30, 55, 0.75);
+  --card-border: rgba(114, 137, 218, .22);
+
+  --blueberry: #4f46e5;
+  --blueberry-2: #7c3aed;
+  --blueberry-3: #22d3ee;
+
+  --text: #e7e9f7;
+  --text-dim: #b9c0de;
+
+  --success: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+
+  --radius: 18px;
+  --radius-pill: 999px;
+  --shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+
+*{ box-sizing:border-box }
+html,body{ height:100% }
+html{ color-scheme: dark }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, #1b2250 0%, transparent 50%),
+    radial-gradient(800px 600px at 110% 10%, #281a60 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+main{ max-width:1160px; margin:32px auto 72px; padding:0 20px }
+
+h1{
+  display:flex; align-items:center; gap:.7rem; margin:0 0 18px;
+  font-weight:900; letter-spacing:.2px;
+  font-size:clamp(1.7rem,2.8vw,2.4rem);
+  line-height:1.1;
+}
+h1 .logo{
+  width:32px; height:32px; display:inline-block;
+  background: conic-gradient(from 210deg, #7c3aed, #4f46e5 60%, #22d3ee 95%, #7c3aed);
+  border-radius:50%;
+  box-shadow: 0 6px 20px rgba(79,70,229,.45);
+  position:relative;
+}
+h1 .logo::after{
+  content:""; position:absolute; inset:5px;
+  background: radial-gradient(circle at 40% 35%, rgba(255,255,255,.65), rgba(255,255,255,.05) 55%, transparent 70%);
+  border-radius:50%;
+}
+
+.grid{
+  display:grid; gap:18px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  backdrop-filter: blur(10px);
+}
+.card h3{
+  margin:0 0 12px; color:#eff1ff; font-size:1.06rem; font-weight:800;
+}
+
+/* Inputs & Buttons */
+.row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+
+input, select, button, textarea{ font:inherit; color:var(--text) }
+input, select{
+  background: rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:14px; padding:12px 14px; outline:none;
+  transition: border-color .18s, background .18s, box-shadow .18s; min-width:0;
+}
+input::placeholder{ color:#93a2cd }
+input:focus, select:focus{
+  border-color: rgba(99,102,241,.6);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.18);
+  background: rgba(255,255,255,0.08);
+}
+
+button{
+  position:relative; border:0; padding:11px 16px;
+  border-radius:var(--radius-pill);
+  background: linear-gradient(90deg, var(--blueberry) 0%, var(--blueberry-2) 100%);
+  color:#fff; font-weight:800; letter-spacing:.2px; cursor:pointer;
+  transition: transform .06s, filter .15s, opacity .15s;
+}
+button:hover{ filter: brightness(1.09) }
+button:active{ transform: translateY(1px) scale(.99) }
+button:disabled{ opacity:.6; cursor:not-allowed }
+button.is-busy{ pointer-events:none }
+button.is-busy::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:
+    radial-gradient(24px 24px at 12% 50%, rgba(255,255,255,.22), transparent 60%),
+    linear-gradient(90deg, transparent 0%, rgba(255,255,255,.10) 50%, transparent 100%);
+  animation:sheen 1.15s linear infinite;
+}
+@keyframes sheen{ 0%{transform:translateX(-120%)} 100%{transform:translateX(120%)} }
+
+.flash{ animation:flash 600ms ease }
+@keyframes flash{
+  0%{ box-shadow:0 0 0 0 rgba(34,197,94,0) }
+  35%{ box-shadow:0 0 0 10px rgba(34,197,94,.18) }
+  100%{ box-shadow:0 0 0 0 rgba(34,197,94,0) }
+}
+
+/* Chat */
+.log{
+  height: 300px;
+  overflow:auto;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:14px;
+  background: rgba(255,255,255,.04);
+  display:flex; flex-direction:column; gap:10px;
+}
+.msg{
+  max-width: 92%;
+  padding: 12px 14px;
+  border-radius:16px;
+  line-height:1.45; white-space:pre-wrap; word-wrap:break-word;
+}
+.msg.user{
+  align-self:flex-end;
+  background: linear-gradient(180deg, rgba(79,70,229,.30), rgba(124,58,237,.26));
+  border:1px solid rgba(124,58,237,.40);
+}
+.msg.bot{
+  align-self:flex-start;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+}
+.msg pre, .msg code{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background: rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px; padding:.35rem .5rem;
+}
+
+/* Watchlist pills */
+ul{ list-style:none; padding-left:0; margin:10px 0 0 }
+#watch li{
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+  padding:10px 12px; margin-bottom:8px;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px; color:var(--text-dim);
+  transition: background .15s, border-color .15s, transform .05s;
+}
+#watch li:hover{ background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18) }
+#watch li .tag{ color:#e2e6ff; font-weight:700; letter-spacing:.2px }
+
+/* Outputs */
+pre{
+  margin:10px 0 0; padding:12px;
+  background: rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px; color:var(--text-dim); overflow:auto;
+}
+
+/* Toasts */
+#toast{ position:fixed; right:18px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:9999 }
+.toast{
+  padding:10px 14px; border-radius:12px; box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(12,14,35,.96); color:var(--text);
+  transform:translateY(12px); opacity:0; animation:toast-in .18s ease forwards;
+}
+.toast.success{ border-color: rgba(34,197,94,.45) }
+.toast.warn{ border-color: rgba(245,158,11,.5) }
+.toast.error{ border-color: rgba(239,68,68,.55) }
+@keyframes toast-in{ to{ transform:translateY(0); opacity:1 } }
+.toast.fade-out{ animation: toast-out .2s ease forwards }
+@keyframes toast-out{ to{ transform:translateY(12px); opacity:0 } }
+
+@media (max-width: 420px){
+  .log{ height: 220px }
+}

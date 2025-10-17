@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🫐 Blueberry Trader — Crypto Companion (Paper)</title>
+<link rel="stylesheet" href="/styles.css?v=bb1" />
+<script type="module" src="/app.js?v=bb1"></script>
+
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+  <h1>🫐 Blueberry Trader (Paper)</h1>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Chat</h3>
+      <div id="log" class="log"></div>
+      <div class="row">
+        <input id="q" placeholder="Explain RSI, SMA crossover, risk" autocomplete="off" />
+        <button id="ask">Ask</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Watchlist</h3>
+      <div class="row">
+        <input id="sym" placeholder="bitcoin, ethereum, ..." autocomplete="off" />
+        <button id="add">Add</button>
+      </div>
+      <ul id="watch"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Paper Order</h3>
+      <div class="row">
+        <select id="side">
+          <option>buy</option>
+          <option>sell</option>
+        </select>
+        <input id="osym" placeholder="bitcoin" autocomplete="off" />
+        <input id="usd" type="number" placeholder="100" inputmode="decimal" />
+        <button id="order">Place</button>
+      </div>
+      <pre id="orderOut"></pre>
+    </div>
+
+    <div class="card">
+      <h3>Portfolio</h3>
+      <button id="pf">Refresh</button>
+      <pre id="pfOut"></pre>
+    </div>
+
+    <div class="card">
+      <h3>Backtest SMA</h3>
+      <div class="row">
+        <input id="bsym" placeholder="bitcoin" autocomplete="off" />
+        <input id="fast" type="number" value="10" inputmode="numeric" />
+        <input id="slow" type="number" value="50" inputmode="numeric" />
+        <button id="bt">Run</button>
+      </div>
+      <pre id="btOut"></pre>
+    </div>
+  </section>
+</main>
+
+<!-- Toast host (required for toasts in app.js) -->
+<div id="toast"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

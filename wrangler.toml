@@ -1,0 +1,24 @@
+# wrangler.toml (confirm it matches this exactly)
+name = "cf_ai_crypto_companion"
+main = "src/routes.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"       # serves index.html, app.js, styles.css
+binding = "ASSETS"         # <— the binding your code uses
+
+[durable_objects]
+bindings = [{ name = "CryptoAgent", class_name = "CryptoAgent" }]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["CryptoAgent"]
+
+
+[ai]
+binding = "AI"
+
+
+
+
